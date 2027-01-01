@@ -13,7 +13,7 @@ const SITE = {
    { title: "Coming Soon", time: "2027-02-19T03:00:00+01:00", info: "LIVE - NA", poster: "images/poster2.jpg", link: "https://..." },
   ],
 
-  // Newest first. Leave youtube "" to hide that button.
+  // 10 slots, newest first. Empty slots show "Coming soon". Leave youtube "" to hide that button.
   sets: [
     { title: "HDTK Pills", art: "images/upload1.jpg", soundcloud: "https://soundcloud.com/m36_m1/hdtk-pills", youtube: "https://www.youtube.com/watch?v=dFKqcTTZ1rU" },
     { title: "Flip Me Daddy", art: "images/upload2.jpg", soundcloud: "https://soundcloud.com/m36_m1/flipmedaddy", youtube: "https://www.youtube.com/watch?v=SZXof7pLuE0" },
@@ -26,13 +26,15 @@ const SITE = {
   photoTag: "photography",
 
   work: [
-    { title: "DJ booking", text: "Send me a message on Discord with the date, time zone, event and set length. I may ask for a good enough delay to accept a booking. JP and NA timezones only accapted." },
+    { title: "DJ booking", text: "Send me a message on Discord with the date, time zone, event and set length. I may ask for a good enough delay to accept a booking. JP and NA timezones only accepted." },
     { title: "Photoshoots", text: "Send me a message on Discord or Bluesky if you would like a photoshoot with me, help on editing picture or just work with me. Adults only (You have to be 18+ verified)." },
   ],
-  contact: "https://bsky.app/profile/megumimusic.net",
 
+  tagline: "Making things that feel real in virtual reality",
   about: "I work at the edge of visual art and sound — design that bleeds, music that cuts, events built for people who know the difference. Based somewhere between internet and reality. Available for creative direction, graphic work, music, and anything that doesn't fit a brief.",
-  discord: "",  // your Discord name
+  discord: "megumimusic.net",  // your Discord username
+  discordId: "",  // numbers only: makes the buttons open your profile
+  footer: "Copyright © 2027 MEIKŌ WRKS © 2027 めぐみ ｢M36_M1｣",
   vrchat: "",   // your VRChat name
   links: [
     ["SoundCloud", "https://soundcloud.com/m36_m1"],
@@ -40,6 +42,5 @@ const SITE = {
     ["Bluesky", "https://bsky.app/profile/megumimusic.net"],
     ["Bluesky (R18)", "https://bsky.app/profile/d1rty-r4m.bsky.social"],
     ["Linktree", "https://linktr.ee/MEGUMIMUSIC"],
-    ["Discord: megumimusic.net", ""],
   ],
 };
