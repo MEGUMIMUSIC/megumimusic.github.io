@@ -9,16 +9,22 @@ const SITE = {
   // Finished events drop off by themselves.
   events: [
     // { title: "Party name", time: "2027-03-14T21:00:00+01:00", info: "DJ set", poster: "images/poster.jpg", link: "https://..." },
-   { title: "Next Event", time: "2027-02-14T21:00:00+09:00", info: "LIVE - JP", poster: "images/poster1.png", link: "https://vrc.tl/event/26722" },
-   { title: "Coming Soon", time: "2027-02-19T03:00:00+09:00", info: "LIVE - NA", poster: "images/poster2.png", link: "https://..." },
+   { title: "Coming Back Soon!", time: "2027-01-01T00:00:00+09:00", info: "LIVE - TBA", poster: "images/poster1.png", link: "https://..." },
+   { title: "Coming Soon", time: "2027-01-01T00:00:00+09:00", info: "LIVE - TBA", poster: "images/poster2.png", link: "https://..." },
   ],
 
   // 10 slots, newest first. Empty slots show "Coming soon". Leave youtube "" to hide that button.
   sets: [
-    { title: "HDTK Pills", art: "images/upload1.jpg", soundcloud: "https://soundcloud.com/m36_m1/hdtk-pills", youtube: "https://www.youtube.com/watch?v=dFKqcTTZ1rU" },
-    { title: "Flip Me Daddy", art: "images/upload2.jpg", soundcloud: "https://soundcloud.com/m36_m1/flipmedaddy", youtube: "https://www.youtube.com/watch?v=SZXof7pLuE0" },
-    { title: "Back Raw Letha", art: "images/upload3.jpg", soundcloud: "https://soundcloud.com/m36_m1/back-raw-letha", youtube: "https://www.youtube.com/watch?v=oMXhh8y7XeI" },
-    { title: "BD Set Kaleidosky", art: "images/upload4.jpg", soundcloud: "https://soundcloud.com/m36_m1/bd-set-kaleidosky", youtube: "https://www.youtube.com/watch?v=W0WDf4u6gwY" },
+    { title: "✽ virtual dreams ✽", art: "images/upload1.jpg", soundcloud: "https://soundcloud.com/m36_m1/virtual_dreams", youtube: "https://www.youtube.com/watch?v=4w72Ap8FrV0" },
+    { title: "✲ break my heart ✲", art: "images/upload2.jpg", soundcloud: "https://soundcloud.com/m36_m1/break-my-heart", youtube: "https://www.youtube.com/watch?v=4vihG37a8i8" },
+    { title: "✤ hyper experiment ✤", art: "images/upload3.jpg", soundcloud: "https://soundcloud.com/m36_m1/connect-collective-4", youtube: "https://www.youtube.com/watch?v=dB-Pgjnwyfs" },
+    { title: "✱ HDTK PILLS ✱", art: "images/upload4.jpg", soundcloud: "https://soundcloud.com/m36_m1/hdtk-pills", youtube: "https://www.youtube.com/watch?v=dFKqcTTZ1rU" },
+    { title: "✽ you got a flip obsession ✽", art: "images/upload5.jpg", soundcloud: "https://soundcloud.com/m36_m1/flipmedaddy", youtube: "https://www.youtube.com/watch?v=SZXof7pLuE0" },
+    { title: "BACK RAW", art: "images/upload6.jpg", soundcloud: "https://soundcloud.com/m36_m1/back-raw-letha", youtube: "https://www.youtube.com/watch?v=oMXhh8y7XeI" },
+    { title: "HITECH", art: "images/upload7.jpg", soundcloud: "https://soundcloud.com/m36_m1/hitech-psyapple", youtube: "https://www.youtube.com/watch?v=MGG0OdE3WPI" },
+    { title: "BD SET", art: "images/upload8.jpg", soundcloud: "https://soundcloud.com/m36_m1/bd-set-kaleidosky", youtube: "https://www.youtube.com/watch?v=W0WDf4u6gwY" },
+    { title: "✲ ECHO LOGIC ✲", art: "images/upload9.jpg", soundcloud: "https://soundcloud.com/m36_m1/echologic", youtube: "https://www.youtube.com/watch?v=TEn0sNXvYEI" },
+    { title: "> MEMORY LEAK ✦", art: "images/upload10.jpg", soundcloud: "https://soundcloud.com/m36_m1/memory-leak-magenta", youtube: "https://www.youtube.com/watch?v=cnNdlXsqvZM" },
   ],
 
   // All pictures from this Bluesky account show in Photography.
