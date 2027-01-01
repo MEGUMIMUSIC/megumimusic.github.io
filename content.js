@@ -1,7 +1,7 @@
 // EDIT THIS FILE to update your site. Keep the quotes and commas.
 const SITE = {
   name: "めぐみ",
-  tag: "M36_M1",
+  tag: "めぐみ M36_M1",
   logo: "images/logo.png",   // e.g. "images/logo.png" (empty = text logo)
 
   // time: "2027-03-14T21:00:00+09:00"  (+09:00 Japan, +01:00 France winter, +02:00 France summer)
@@ -9,6 +9,8 @@ const SITE = {
   // Finished events drop off by themselves.
   events: [
     // { title: "Party name", time: "2027-03-14T21:00:00+01:00", info: "DJ set", poster: "images/poster.jpg", link: "https://..." },
+   { title: "Next Event", time: "2027-02-14T21:00:00+01:00", info: "LIVE - JP", poster: "images/poster1.jpg", link: "https://..." },
+   { title: "Coming Soon", time: "2027-02-19T03:00:00+01:00", info: "LIVE - NA", poster: "images/poster2.jpg", link: "https://..." },
   ],
 
   // Newest first. Leave youtube "" to hide that button.
