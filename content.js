@@ -9,8 +9,8 @@ const SITE = {
   // Finished events drop off by themselves.
   events: [
     // { title: "Party name", time: "2027-03-14T21:00:00+01:00", info: "DJ set", poster: "images/poster.jpg", link: "https://..." },
-   { title: "Next Event", time: "2027-02-14T21:00:00+01:00", info: "LIVE - JP", poster: "images/poster1.jpg", link: "https://..." },
-   { title: "Coming Soon", time: "2027-02-19T03:00:00+01:00", info: "LIVE - NA", poster: "images/poster2.jpg", link: "https://..." },
+   { title: "Next Event", time: "2027-02-14T21:00:00+09:00", info: "LIVE - JP", poster: "images/poster1.png", link: "https://vrc.tl/event/26722" },
+   { title: "Coming Soon", time: "2027-02-19T03:00:00+09:00", info: "LIVE - NA", poster: "images/poster2.png", link: "https://..." },
   ],
 
   // 10 slots, newest first. Empty slots show "Coming soon". Leave youtube "" to hide that button.
@@ -23,7 +23,7 @@ const SITE = {
 
   // Photos load from Bluesky: image posts that have an adult content label or this hashtag.
   bluesky: "d1rty-r4m.bsky.social",
-  photoTag: "photography",
+  photoTag: "",
 
   work: [
     { title: "DJ booking", text: "Send me a message on Discord with the date, time zone, event and set length. I may ask for a good enough delay to accept a booking. JP and NA timezones only accepted." },
@@ -33,9 +33,9 @@ const SITE = {
   tagline: "Making things that feel real in virtual reality",
   about: "I work at the edge of visual art and sound — design that bleeds, music that cuts, events built for people who know the difference. Based somewhere between internet and reality. Available for creative direction, graphic work, music, and anything that doesn't fit a brief.",
   discord: "megumimusic.net",  // your Discord username
-  discordId: "",  // numbers only: makes the buttons open your profile
+  discordId: "1089514579580682321",  // numbers only: makes the buttons open your profile
   footer: "Copyright © 2027 MEIKŌ WRKS © 2027 めぐみ ｢M36_M1｣",
-  vrchat: "",   // your VRChat name
+  vrchat: "めぐみ ｢M36_M1｣",   // your VRChat name
   links: [
     ["SoundCloud", "https://soundcloud.com/m36_m1"],
     ["YouTube", "https://www.youtube.com/@MEGUMIMUSIC"],
