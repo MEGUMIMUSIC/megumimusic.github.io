@@ -9,7 +9,7 @@ const SITE = {
   // Finished events drop off by themselves.
   events: [
     // { title: "Party name", time: "2027-03-14T21:00:00+01:00", info: "DJ set", poster: "images/poster.jpg", link: "https://..." },
-   { title: "Coming Back Soon!", time: "2027-01-01T00:00:00+09:00", info: "LIVE - TBA", poster: "images/poster1.png", link: "https://..." },
+   { title: "Coming Back Soon!", time: "2028-01-01T00:00:00+09:00", info: "LIVE - TBA", poster: "images/poster1.png", link: "https://..." },
    { title: "Coming Soon", time: "2027-01-01T00:00:00+09:00", info: "LIVE - TBA", poster: "images/poster2.png", link: "https://..." },
   ],
 
