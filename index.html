@@ -8,6 +8,7 @@
 <style>
 :root{--p:#a66bff;color-scheme:dark}
 *{box-sizing:border-box}
+.home .glow{position:fixed}
 body{margin:0;background:#000;color:#fff;font:16px/1.5 -apple-system,system-ui,sans-serif;padding:4.5rem 1rem 4rem}
 .glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 30%,#7b2cff66,transparent 40%),radial-gradient(circle at 80% 70%,#c04cff4d,transparent 40%);animation:beat 2.4s infinite}
 @keyframes beat{0%,40%,100%{opacity:.45}10%{opacity:1}20%{opacity:.6}30%{opacity:.85}}
@@ -32,13 +33,21 @@ img{max-width:100%;border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover}
 .slot{aspect-ratio:1;display:grid;place-items:center;border:1px dashed #fff6;border-radius:8px;color:#aaa}
-.photos{columns:14rem;column-gap:1rem}
-.photos figure{margin:0 0 1rem;break-inside:avoid}
-.photos img{display:block;width:100%;height:auto}
+.gallery{columns:22rem;column-gap:1rem}
+body.photos main{max-width:none}
+.gallery figure{margin:0 0 1rem;break-inside:avoid}
+.gallery img{display:block;width:100%;height:auto}
 figcaption{font-size:.85rem;color:var(--p)}
 .btn{display:inline-block;margin:.25rem .25rem 0 0;padding:.4rem 1rem;border:1px solid #fff;border-radius:99px;background:none;color:#fff;font:inherit;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--p);border-color:var(--p);color:#000}
 footer{position:fixed;bottom:0;left:0;right:0;padding:.5rem;text-align:center;font-size:.8rem;background:#000d}
+.glow::before,.glow::after{content:"";position:absolute;pointer-events:none;display:none}
+.home .glow{overflow:hidden}
+.home .glow::before{display:block;inset:-30%;background:radial-gradient(circle at 60% 40%,#8a3dff55,transparent 25%),radial-gradient(circle at 35% 65%,#ffffff22,transparent 20%);animation:drift 14s ease-in-out infinite alternate}
+.home .glow::after{display:block;left:-50%;right:-50%;bottom:0;height:45%;background:linear-gradient(#a66bff66 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,#a66bff66 1px,transparent 1px) 0 0/60px 100%;transform:perspective(300px) rotateX(55deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000);animation:grid 2.4s linear infinite}
+@keyframes drift{to{transform:translate(-15%,10%) rotate(25deg)}}
+@keyframes grid{to{background-position:0 40px,0 0}}
+@media(prefers-reduced-motion:reduce){.glow::before,.glow::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -72,23 +81,26 @@ const pages = {
   home: () => `<div class="hero">${S.logo ? logo : `<h1>${S.name}</h1>`}<p>${S.tag}</p>${win("Next event", next())}</div>`,
   soon: () => win("Next event", next(true)) + win("Agenda", upcoming().slice(1).map(e => `<p><b>${e.title}</b><br>${when(e)}<br>${btn(real(e.link), "Event page")}</p>`).join("") || "<p>Nothing else booked yet.</p>"),
   fresh: () => win("Fresh out", `<div class="grid">${Array.from({length:10}, (_, i) => { const s = S.sets[i]; return s && s.title ? `<div><img src="${s.art}" alt=""><b>${s.title}</b><br>${btn(s.soundcloud, "SoundCloud")}${btn(s.youtube, "YouTube")}</div>` : `<div class="slot">Coming soon</div>`; }).join("")}</div>`),
-  photos: () => win("Photography", sessionStorage.adult ? `<div class="photos" id="feed">Loading…</div>` : `<p>This section contains nudity. Are you 18 or older?</p><button class="btn" id="yes">Yes, I’m 18 or older</button><a class="btn" href="#home">No, take me back</a>`),
-  work: () => win("Work with me", S.work.map(w => `<h3>${w.title}</h3><p>${w.text}</p>`).join("") + discord("Message me")),
-  about: () => win("About me", `<h3>${S.tagline}</h3><p>${S.about}</p>${S.vrchat ? `<p>VRChat: ${S.vrchat}</p>` : ""}${S.links.map(l => btn(l[1], l[0])).join("")}<p>Discord: ${S.discord}<br>${discord("Discord")}</p>`),
+  photos: () => win("Photography", sessionStorage.adult ? `<div class="gallery" id="feed">Loading…</div>` : `<p>This section contains nudity. Are you 18 or older?</p><button class="btn" id="yes">Yes, I’m 18 or older</button><a class="btn" href="#home">No, take me back</a>`),
+  work: () => win("Work with me", S.work.map(w => `<h3>${w.title}</h3><p>${w.text}</p>`).join("") + discord("Message me") + btn(S.vrchatLink, "VRChat")),
+  about: () => win("About me", `<h3>${S.tagline}</h3><p>${S.about}</p>${S.vrchat ? `<p>VRChat: ${S.vrchat}</p>` : ""}${S.links.map(l => btn(l[1], l[0])).join("")}<p>Discord: ${S.discord}<br>${discord("Discord")}</p><p>VRChat: ${S.vrchat}<br>${btn(S.vrchatLink, "VRChat profile")}</p>`),
 };
 
 async function loadPhotos() {
   const feed = $("#feed");
   const profile = "https://bsky.app/profile/" + S.bluesky;
   try {
-    const r = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${S.bluesky}&filter=posts_with_media&limit=100`);
-    if (!r.ok) throw 0;
-    const adult = ["porn", "sexual", "nudity"];
-    const tag = "#" + S.photoTag.toLowerCase();
-    const posts = (await r.json()).feed.filter(f => !f.reason && f.post.embed?.images &&
-      (f.post.labels?.some(l => adult.includes(l.val)) || f.post.record.text.toLowerCase().includes(tag)));
-    feed.innerHTML = posts.flatMap(({post}) => post.embed.images.map(i =>
-      `<figure><a href="${profile}/post/${post.uri.split("/").pop()}" target="_blank" rel="noopener"><img src="${i.thumb}" alt="Photo by ${S.name}" loading="lazy"></a><figcaption>♥ ${post.likeCount || 0}</figcaption></figure>`)).join("") || btn(profile, "See my photos on Bluesky");
+    const posts = [], images = p => p.embed?.images || p.embed?.media?.images;
+    let cursor = "";
+    do {
+      const r = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${S.bluesky}&filter=posts_with_media&limit=100&cursor=${encodeURIComponent(cursor)}`);
+      if (!r.ok) throw 0;
+      const data = await r.json();
+      posts.push(...data.feed.filter(f => !f.reason && images(f.post)));
+      cursor = data.cursor;
+    } while (cursor);
+    feed.innerHTML = posts.flatMap(({post}) => images(post).map(i =>
+      `<figure><a href="${profile}/post/${post.uri.split("/").pop()}" target="_blank" rel="noopener"><img src="${i.fullsize}" alt="Photo by ${S.name}" loading="lazy"></a><figcaption>♥ ${post.likeCount || 0}</figcaption></figure>`)).join("") || btn(profile, "See my photos on Bluesky");
   } catch { feed.innerHTML = btn(profile, "Couldn’t load. See them on Bluesky"); }
 }
 

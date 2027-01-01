@@ -21,9 +21,8 @@ const SITE = {
     { title: "BD Set Kaleidosky", art: "images/upload4.jpg", soundcloud: "https://soundcloud.com/m36_m1/bd-set-kaleidosky", youtube: "https://www.youtube.com/watch?v=W0WDf4u6gwY" },
   ],
 
-  // Photos load from Bluesky: image posts that have an adult content label or this hashtag.
+  // All pictures from this Bluesky account show in Photography.
   bluesky: "d1rty-r4m.bsky.social",
-  photoTag: "",
 
   work: [
     { title: "DJ booking", text: "Send me a message on Discord with the date, time zone, event and set length. I may ask for a good enough delay to accept a booking. JP and NA timezones only accepted." },
@@ -36,6 +35,7 @@ const SITE = {
   discordId: "1089514579580682321",  // numbers only: makes the buttons open your profile
   footer: "Copyright © 2027 MEIKŌ WRKS © 2027 めぐみ ｢M36_M1｣",
   vrchat: "めぐみ ｢M36_M1｣",   // your VRChat name
+  vrchatLink: "https://vrchat.com/home/user/usr_92e2a437-ce90-4be8-a9f1-3d0ce24307fb",
   links: [
     ["SoundCloud", "https://soundcloud.com/m36_m1"],
     ["YouTube", "https://www.youtube.com/@MEGUMIMUSIC"],
