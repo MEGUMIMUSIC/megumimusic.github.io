@@ -31,6 +31,11 @@ h1{font:clamp(4rem,20vw,11rem)/1 "Dela Gothic One",sans-serif;margin:0;text-shad
 img{max-width:100%;border-radius:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1rem}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.slot{aspect-ratio:1;display:grid;place-items:center;border:1px dashed #fff6;border-radius:8px;color:#aaa}
+.photos{columns:14rem;column-gap:1rem}
+.photos figure{margin:0 0 1rem;break-inside:avoid}
+.photos img{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--p)}
 .btn{display:inline-block;margin:.25rem .25rem 0 0;padding:.4rem 1rem;border:1px solid #fff;border-radius:99px;background:none;color:#fff;font:inherit;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--p);border-color:var(--p);color:#000}
 footer{position:fixed;bottom:0;left:0;right:0;padding:.5rem;text-align:center;font-size:.8rem;background:#000d}
@@ -46,8 +51,10 @@ footer{position:fixed;bottom:0;left:0;right:0;padding:.5rem;text-align:center;fo
 const S = SITE, $ = q => document.querySelector(q);
 const tabs = {soon:"Coming up", fresh:"Fresh out", photos:"Photography", work:"Work with me", about:"About me"};
 const logo = S.logo ? `<img src="${S.logo}" alt="${S.name}">` : S.tag;
+const discord = label => S.discordId ? btn("https://discord.com/users/" + S.discordId, label) : `<button class="btn" onclick="navigator.clipboard.writeText(S.discord).then(()=>this.textContent='Copied: '+S.discord)">${label} (copy ${S.discord})</button>`;
 const win = (title, body) => `<section class="win"><h2>${title}</h2><div>${body}</div></section>`;
-const btn = (url, label) => url ? `<a class="btn" href="${url}" target="_blank" rel="noopener">${label}</a>` : "";
+const btn = (url, label) => url && url !== "https://..." ? `<a class="btn" href="${url}" target="_blank" rel="noopener">${label}</a>` : "";
+const real = u => u && u !== "https://..." ? u : "";
 const timed = e => e.time.length > 10;
 const start = e => new Date(timed(e) ? e.time : e.time + "T00:00:00");
 // An event stays listed until 6 hours after it starts (a full day if it has no time).
@@ -58,16 +65,16 @@ const count = e => timed(e) ? `<div class="count" data-t="${+start(e)}"></div>` 
 function next(big) {
   const e = upcoming()[0];
   if (!e) return "<p>New dates soon.</p>";
-  return `${big && e.poster ? `<img src="${e.poster}" alt="Poster for ${e.title}">` : ""}<h3>${e.title}</h3><p>${when(e)}<br>${e.info || ""}</p>${count(e)}${btn(e.link, "Event page")}`;
+  return `${big && e.poster ? `<img src="${e.poster}" alt="Poster for ${e.title}" onerror="this.remove()">` : ""}<h3>${e.title}</h3><p>${when(e)}<br>${e.info || ""}</p>${count(e)}${btn(real(e.link), "Event page")}`;
 }
 
 const pages = {
   home: () => `<div class="hero">${S.logo ? logo : `<h1>${S.name}</h1>`}<p>${S.tag}</p>${win("Next event", next())}</div>`,
-  soon: () => win("Next event", next(true)) + win("Agenda", upcoming().slice(1).map(e => `<p><b>${e.title}</b><br>${when(e)}<br>${btn(e.link, "Event page")}</p>`).join("") || "<p>Nothing else booked yet.</p>"),
-  fresh: () => win("Fresh out", `<div class="grid">${S.sets.map(s => `<div><img src="${s.art}" alt=""><b>${s.title}</b><br>${btn(s.soundcloud, "SoundCloud")}${btn(s.youtube, "YouTube")}</div>`).join("")}</div>`),
-  photos: () => win("Photography", sessionStorage.adult ? `<div class="grid" id="feed">Loading…</div>` : `<p>This section contains nudity. Are you 18 or older?</p><button class="btn" id="yes">Yes, I’m 18 or older</button><a class="btn" href="#home">No, take me back</a>`),
-  work: () => win("Work with me", S.work.map(w => `<h3>${w.title}</h3><p>${w.text}</p>`).join("") + btn(S.contact, "Message me")),
-  about: () => win("About me", `<p>${S.about}</p>${S.discord ? `<p>Discord: ${S.discord}</p>` : ""}${S.vrchat ? `<p>VRChat: ${S.vrchat}</p>` : ""}${S.links.map(l => btn(l[1], l[0])).join("")}`),
+  soon: () => win("Next event", next(true)) + win("Agenda", upcoming().slice(1).map(e => `<p><b>${e.title}</b><br>${when(e)}<br>${btn(real(e.link), "Event page")}</p>`).join("") || "<p>Nothing else booked yet.</p>"),
+  fresh: () => win("Fresh out", `<div class="grid">${Array.from({length:10}, (_, i) => { const s = S.sets[i]; return s && s.title ? `<div><img src="${s.art}" alt=""><b>${s.title}</b><br>${btn(s.soundcloud, "SoundCloud")}${btn(s.youtube, "YouTube")}</div>` : `<div class="slot">Coming soon</div>`; }).join("")}</div>`),
+  photos: () => win("Photography", sessionStorage.adult ? `<div class="photos" id="feed">Loading…</div>` : `<p>This section contains nudity. Are you 18 or older?</p><button class="btn" id="yes">Yes, I’m 18 or older</button><a class="btn" href="#home">No, take me back</a>`),
+  work: () => win("Work with me", S.work.map(w => `<h3>${w.title}</h3><p>${w.text}</p>`).join("") + discord("Message me")),
+  about: () => win("About me", `<h3>${S.tagline}</h3><p>${S.about}</p>${S.vrchat ? `<p>VRChat: ${S.vrchat}</p>` : ""}${S.links.map(l => btn(l[1], l[0])).join("")}<p>Discord: ${S.discord}<br>${discord("Discord")}</p>`),
 };
 
 async function loadPhotos() {
@@ -81,7 +88,7 @@ async function loadPhotos() {
     const posts = (await r.json()).feed.filter(f => !f.reason && f.post.embed?.images &&
       (f.post.labels?.some(l => adult.includes(l.val)) || f.post.record.text.toLowerCase().includes(tag)));
     feed.innerHTML = posts.flatMap(({post}) => post.embed.images.map(i =>
-      `<a href="${profile}/post/${post.uri.split("/").pop()}" target="_blank" rel="noopener"><img src="${i.thumb}" alt="Photo by ${S.name}" loading="lazy"></a>`)).join("") || btn(profile, "See my photos on Bluesky");
+      `<figure><a href="${profile}/post/${post.uri.split("/").pop()}" target="_blank" rel="noopener"><img src="${i.thumb}" alt="Photo by ${S.name}" loading="lazy"></a><figcaption>♥ ${post.likeCount || 0}</figcaption></figure>`)).join("") || btn(profile, "See my photos on Bluesky");
   } catch { feed.innerHTML = btn(profile, "Couldn’t load. See them on Bluesky"); }
 }
 
@@ -102,7 +109,7 @@ function show() {
   if ($("#yes")) $("#yes").onclick = () => { sessionStorage.adult = 1; show(); };
   if ($("#feed")) loadPhotos();
 }
-$("footer").textContent = `© ${new Date().getFullYear()} ${S.name} ｢${S.tag}｣ / MEIKŌ WRKS. All rights reserved.`;
+$("footer").textContent = S.footer;
 addEventListener("hashchange", show);
 setInterval(tick, 1000);
 show();
